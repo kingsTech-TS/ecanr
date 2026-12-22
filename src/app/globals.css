@@ -1,40 +1,39 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Brand palette — West Midlands Open University
-   Navy  #17264A  (primary)
-   Gold  #D4AF37  (accent)
+   Brand palette — Edo State College of Agriculture and Natural Resources
+   60%  Forest Green  #2C4E3C  (main colour)
+   30%  White         #FFFFFF  (background and content areas)
+   10%  Golden Yellow #FCC437  (accents, highlights and buttons)
    ------------------------------------------------------------------ */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  --color-navy: #17264a;
-  --color-navy-50: #f3f5fa;
-  --color-navy-100: #e5e9f2;
-  --color-navy-200: #c7d0e3;
-  --color-navy-300: #9aaacb;
-  --color-navy-400: #6a7fae;
-  --color-navy-500: #43598d;
-  --color-navy-600: #2f4678;
-  --color-navy-700: #22355f;
-  --color-navy-800: #17264a;
-  --color-navy-900: #111c38;
-  --color-navy-950: #0a1226;
+  --color-forest: #2c4e3c;
+  --color-forest-50: #f2f6f4;
+  --color-forest-100: #e2ebe6;
+  --color-forest-200: #c3d5cb;
+  --color-forest-300: #9bb8a8;
+  --color-forest-400: #6f9481;
+  --color-forest-500: #517662;
+  --color-forest-600: #3f6550;
+  --color-forest-700: #355a46;
+  --color-forest-800: #2c4e3c;
+  --color-forest-900: #213b2d;
+  --color-forest-950: #13241b;
 
-  --color-ivory: #fbf9f4;
-
-  --color-gold: #d4af37;
-  --color-gold-50: #fcf9ec;
-  --color-gold-100: #f8efcc;
-  --color-gold-200: #f0de99;
-  --color-gold-300: #e6c862;
-  --color-gold-400: #d4af37;
-  --color-gold-500: #c19b26;
-  --color-gold-600: #9f7d1e;
-  --color-gold-700: #7d611b;
-  --color-gold-800: #5d4917;
-  --color-gold-900: #3d3011;
+  --color-gold: #fcc437;
+  --color-gold-50: #fffaeb;
+  --color-gold-100: #fef1c8;
+  --color-gold-200: #fde391;
+  --color-gold-300: #fdd361;
+  --color-gold-400: #fcc437;
+  --color-gold-500: #d9a21c;
+  --color-gold-600: #9a6d0f;
+  --color-gold-700: #7a5610;
+  --color-gold-800: #5c4111;
+  --color-gold-900: #3f2c0b;
 
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -71,13 +70,13 @@
 @layer base {
   :root {
     /* shadcn-style tokens used by the ui/ primitives, mapped to the brand */
-    --primary: #17264a;
+    --primary: #2c4e3c;
     --primary-foreground: #ffffff;
-    --ring: #d4af37;
-    --input: #c7d0e3;
+    --ring: #fcc437;
+    --input: #c3d5cb;
     --background: #ffffff;
-    --accent: #f3f5fa;
-    --accent-foreground: #17264a;
+    --accent: #f2f6f4;
+    --accent-foreground: #2c4e3c;
     color-scheme: light;
   }
 
@@ -86,12 +85,12 @@
   }
 
   body {
-    @apply bg-ivory text-navy-900 antialiased;
+    @apply bg-white text-forest-900 antialiased;
   }
 
   ::selection {
-    background: #d4af37;
-    color: #17264a;
+    background: #fcc437;
+    color: #2c4e3c;
   }
 }
 
@@ -111,7 +110,7 @@
 
   /* Gold gradient text */
   .text-gold-gradient {
-    background-image: linear-gradient(110deg, #b8921f 0%, #f0d77a 35%, #d4af37 55%, #f6e7a8 75%, #b8921f 100%);
+    background-image: linear-gradient(110deg, #d9a21c 0%, #fdd361 35%, #fcc437 55%, #fef1c8 75%, #d9a21c 100%);
     background-size: 200% 200%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -119,23 +118,23 @@
     animation: var(--animate-gradient);
   }
 
-  /* Subtle grid backdrop for navy sections */
+  /* Subtle grid backdrop for forest sections */
   .bg-grid {
     background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
-  .bg-grid-navy {
-    background-image: linear-gradient(rgba(23, 38, 74, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(23, 38, 74, 0.06) 1px, transparent 1px);
+  .bg-grid-forest {
+    background-image: linear-gradient(rgba(44, 78, 60, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(44, 78, 60, 0.06) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 
   /* Outlined numerals for catalogue entries */
   .text-outline-gold {
     color: transparent;
-    -webkit-text-stroke: 1.5px #d4af37;
+    -webkit-text-stroke: 1.5px #fcc437;
   }
 
   .no-scrollbar {
@@ -149,21 +148,21 @@
   .skeleton {
     position: relative;
     overflow: hidden;
-    background-color: #e5e9f2;
+    background-color: #e2ebe6;
     border-radius: 0.5rem;
   }
   .skeleton::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), rgba(212, 175, 55, 0.15), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), rgba(252, 196, 55, 0.15), transparent);
     animation: var(--animate-shimmer);
   }
   .skeleton-dark {
     background-color: rgba(255, 255, 255, 0.08);
   }
   .skeleton-dark::after {
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), rgba(212, 175, 55, 0.18), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), rgba(252, 196, 55, 0.18), transparent);
   }
 }
 
@@ -172,12 +171,12 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3f5fa;
+  background: #f2f6f4;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d4af37, #17264a);
+  background: linear-gradient(to bottom, #fcc437, #2c4e3c);
   border-radius: 999px;
-  border: 2px solid #f3f5fa;
+  border: 2px solid #f2f6f4;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,7 +19,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
       transition={{ duration: 0.55, delay: Math.min(index, 8) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-navy-100 bg-white transition-[border-color,box-shadow] duration-500 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(23,38,74,0.55)]"
+      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-forest-100 bg-white transition-[border-color,box-shadow] duration-500 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(44,78,60,0.55)]"
     >
       {/* Top band: catalogue number + logo */}
       <div className="relative flex items-start justify-between px-6 pt-5">
@@ -42,7 +42,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
       </div>
 
       <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
-        <h3 className="text-xl font-bold tracking-tight text-navy">{database.name}</h3>
+        <h3 className="text-xl font-bold tracking-tight text-forest">{database.name}</h3>
         <p
           className="mt-1 line-clamp-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-600"
           title={database.category}
@@ -50,16 +50,16 @@ export default function DatabaseCard({ database, index }: { database: Database; 
           {database.category.replace(/,\s*$/, "")}
         </p>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-navy-500">{database.description}</p>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-forest-500">{database.description}</p>
 
         {/* Stats: inline, ruled */}
-        <dl className="mt-5 grid grid-cols-3 divide-x divide-navy-100 border-y border-navy-100 py-3">
+        <dl className="mt-5 grid grid-cols-3 divide-x divide-forest-100 border-y border-forest-100 py-3">
           {Object.entries(database.stats).map(([key, value]) => (
             <div key={key} className="min-w-0 px-2 text-center first:pl-0 last:pr-0">
-              <dd className="truncate text-base font-bold text-navy" title={String(value)}>
+              <dd className="truncate text-base font-bold text-forest" title={String(value)}>
                 {String(value)}
               </dd>
-              <dt className="truncate text-[10px] font-medium uppercase tracking-wider text-navy-400">{labelFor(key)}</dt>
+              <dt className="truncate text-[10px] font-medium uppercase tracking-wider text-forest-400">{labelFor(key)}</dt>
             </div>
           ))}
         </dl>
@@ -67,7 +67,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
         {/* Subjects */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {database.subjects.slice(0, 4).map((subject) => (
-            <span key={subject} className="rounded-md bg-navy-50 px-2 py-1 text-xs font-medium text-navy-600">
+            <span key={subject} className="rounded-md bg-forest-50 px-2 py-1 text-xs font-medium text-forest-600">
               {subject}
             </span>
           ))}
@@ -83,13 +83,13 @@ export default function DatabaseCard({ database, index }: { database: Database; 
           href={database.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/cta mt-auto flex items-center justify-between pt-6 text-sm font-semibold text-navy focus-visible:outline-none"
+          className="group/cta mt-auto flex items-center justify-between pt-6 text-sm font-semibold text-forest focus-visible:outline-none"
         >
           <span className="relative">
             Access database
             <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover/cta:scale-x-100" />
           </span>
-          <span className="grid h-11 w-11 place-items-center rounded-full bg-navy text-gold transition-all duration-500 group-hover:rotate-45 group-hover:bg-gold group-hover:text-navy group-focus-visible/cta:ring-2 group-focus-visible/cta:ring-gold group-focus-visible/cta:ring-offset-2">
+          <span className="grid h-11 w-11 place-items-center rounded-full bg-forest text-gold transition-all duration-500 group-hover:rotate-45 group-hover:bg-gold group-hover:text-forest group-focus-visible/cta:ring-2 group-focus-visible/cta:ring-gold group-focus-visible/cta:ring-offset-2">
             <ArrowUpRight className="h-5 w-5" />
           </span>
         </a>

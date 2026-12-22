@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#17264A",
+  themeColor: "#2C4E3C",
 }
 
 export default function RootLayout({
@@ -37,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased bg-ivory text-navy-900">
+      <body className="font-sans antialiased bg-white text-forest-900">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

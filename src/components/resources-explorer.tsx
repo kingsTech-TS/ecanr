@@ -88,7 +88,7 @@ export default function ResourcesExplorer() {
       <Sidebar categories={categories} counts={counts} selected={selectedCategory} onSelect={selectCategory} />
 
       <div className="relative min-w-0">
-        <div className="bg-grid-navy pointer-events-none absolute inset-x-0 top-0 h-[40rem] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div className="bg-grid-forest pointer-events-none absolute inset-x-0 top-0 h-[40rem] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <SiteHeader />
 
         <main className="relative px-4 pb-10 pt-4 sm:px-6 lg:px-10 lg:pt-10">
@@ -102,7 +102,7 @@ export default function ResourcesExplorer() {
             {/* Main tile */}
             <motion.div
               variants={tile}
-              className="relative overflow-hidden rounded-[1.75rem] bg-navy p-6 text-white sm:p-8 md:col-span-4 md:row-span-2"
+              className="relative overflow-hidden rounded-[1.75rem] bg-forest p-6 text-white sm:p-8 md:col-span-4 md:row-span-2"
             >
               <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_70%)]" />
               <motion.div
@@ -111,7 +111,7 @@ export default function ResourcesExplorer() {
                 transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div
-                className="pointer-events-none absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-navy-500/50 blur-3xl"
+                className="pointer-events-none absolute -bottom-28 left-10 h-72 w-72 rounded-full bg-forest-500/50 blur-3xl"
                 animate={{ x: [0, 40, 0] }}
                 transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -128,20 +128,20 @@ export default function ResourcesExplorer() {
                   <span className="text-gold-gradient">Resources.</span>
                 </h1>
 
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-navy-200">
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-forest-200">
                   Access over 10 million electronic volumes through our curated collection of academic databases,
                   journals and digital libraries supporting research across every discipline.
                 </p>
 
                 <label className="group relative mt-6 flex max-w-xl items-center rounded-xl border border-white/15 bg-white/10 backdrop-blur-md transition-all focus-within:border-gold/70 focus-within:bg-white/15 focus-within:ring-4 focus-within:ring-gold/20 md:mt-auto md:translate-y-0">
-                  <Search className="ml-5 h-5 w-5 shrink-0 text-navy-200 transition-colors group-focus-within:text-gold" />
+                  <Search className="ml-5 h-5 w-5 shrink-0 text-forest-200 transition-colors group-focus-within:text-gold" />
                   <span className="sr-only">Search databases</span>
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search databases, subjects or keywords…"
-                    className="h-12 w-full bg-transparent px-4 text-sm sm:text-base text-white placeholder:text-navy-300 focus:outline-none"
+                    className="h-12 w-full bg-transparent px-4 text-sm sm:text-base text-white placeholder:text-forest-300 focus:outline-none"
                   />
                   <AnimatePresence>
                     {searchTerm && (
@@ -151,7 +151,7 @@ export default function ResourcesExplorer() {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.6 }}
                         onClick={() => setSearchTerm("")}
-                        className="mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-navy-100 hover:bg-gold hover:text-navy"
+                        className="mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10 text-forest-100 hover:bg-gold hover:text-forest"
                         aria-label="Clear search"
                       >
                         <X className="h-4 w-4" />
@@ -166,10 +166,10 @@ export default function ResourcesExplorer() {
             <motion.div
               variants={tile}
               whileHover={{ rotate: -1, y: -4 }}
-              className="relative overflow-hidden rounded-[1.75rem] bg-gold p-6 text-navy md:col-span-2"
+              className="relative overflow-hidden rounded-[1.75rem] bg-gold p-6 text-forest md:col-span-2"
             >
               <motion.div
-                className="absolute -bottom-14 -right-14 h-40 w-40 rounded-full border-[16px] border-navy/10"
+                className="absolute -bottom-14 -right-14 h-40 w-40 rounded-full border-[16px] border-forest/10"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               />
@@ -177,22 +177,22 @@ export default function ResourcesExplorer() {
               <div className="relative mt-5 text-4xl font-black tracking-tight sm:text-5xl">
                 <CountUp to={10} suffix="M+" />
               </div>
-              <p className="relative mt-1 text-sm font-medium text-navy/80">Electronic volumes at your fingertips</p>
+              <p className="relative mt-1 text-sm font-medium text-forest/80">Electronic volumes at your fingertips</p>
             </motion.div>
 
             {/* Stats tile */}
             <motion.div
               variants={tile}
-              className="rounded-[1.75rem] border border-navy-100 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(23,38,74,0.5)] md:col-span-2"
+              className="rounded-[1.75rem] border border-forest-100 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(44,78,60,0.5)] md:col-span-2"
             >
-              <ul className="divide-y divide-navy-100">
+              <ul className="divide-y divide-forest-100">
                 {miniStats.map(({ to, suffix, label, icon: Icon }) => (
                   <li key={label} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-forest-50 text-forest">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="flex-1 text-sm text-navy-500">{label}</span>
-                    <span className="text-base font-bold text-navy">
+                    <span className="flex-1 text-sm text-forest-500">{label}</span>
+                    <span className="text-base font-bold text-forest">
                       <CountUp to={to} suffix={suffix} />
                     </span>
                   </li>
@@ -216,20 +216,20 @@ export default function ResourcesExplorer() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl"
+                    className="mt-2 text-3xl font-bold tracking-tight text-forest sm:text-4xl"
                   >
                     {selectedCategory === "All" ? "All databases" : selectedCategory}
                   </motion.h2>
                 </AnimatePresence>
               </div>
-              <div className="flex items-center gap-4 text-sm text-navy-500">
+              <div className="flex items-center gap-4 text-sm text-forest-500">
                 <p>
-                  <span className="font-semibold text-navy">{filteredDatabases.length}</span>{" "}
+                  <span className="font-semibold text-forest">{filteredDatabases.length}</span>{" "}
                   {filteredDatabases.length === 1 ? "result" : "results"}
                   {searchTerm && (
                     <>
                       {" "}
-                      for “<span className="font-semibold text-navy">{searchTerm}</span>”
+                      for “<span className="font-semibold text-forest">{searchTerm}</span>”
                     </>
                   )}
                 </p>
@@ -242,7 +242,7 @@ export default function ResourcesExplorer() {
             </div>
 
             {/* Mobile / tablet discipline chips (sidebar takes over on lg) */}
-            <div className="no-scrollbar sticky top-[88px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-ivory/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+            <div className="no-scrollbar sticky top-[88px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-white/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
               {categories.map((category) => {
                 const active = category === selectedCategory
                 return (
@@ -251,13 +251,13 @@ export default function ResourcesExplorer() {
                     type="button"
                     onClick={() => setSelectedCategory(category)}
                     className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                      active ? "text-white" : "border border-navy-100 bg-white text-navy-500"
+                      active ? "text-white" : "border border-forest-100 bg-white text-forest-500"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="active-chip"
-                        className="absolute inset-0 rounded-full bg-navy"
+                        className="absolute inset-0 rounded-full bg-forest"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
                       />
                     )}
@@ -289,17 +289,17 @@ export default function ResourcesExplorer() {
                     exit={{ opacity: 0 }}
                   >
                     <motion.div
-                      className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-3xl bg-navy text-gold"
+                      className="mx-auto mb-6 grid h-20 w-20 place-items-center rounded-3xl bg-forest text-gold"
                       animate={{ rotate: [0, -6, 6, 0] }}
                       transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                     >
                       <DatabaseIcon className="h-9 w-9" />
                     </motion.div>
-                    <h3 className="text-2xl font-bold text-navy">No databases found</h3>
-                    <p className="mt-2 text-navy-400">Try adjusting your search terms or discipline.</p>
+                    <h3 className="text-2xl font-bold text-forest">No databases found</h3>
+                    <p className="mt-2 text-forest-400">Try adjusting your search terms or discipline.</p>
                     <button
                       onClick={clearFilters}
-                      className="mt-6 rounded-xl bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-navy"
+                      className="mt-6 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-forest"
                     >
                       Clear filters
                     </button>

@@ -47,7 +47,7 @@ export default function ScrollToTop() {
             <Button
               onClick={scrollToTop}
             
-              className="w-12 h-12 rounded-full bg-navy text-gold ring-2 ring-gold/60 hover:bg-gold hover:text-navy cursor-pointer shadow-[0_10px_30px_-8px_rgba(23,38,74,0.6)] transition-all duration-300 p-0"
+              className="w-12 h-12 rounded-full bg-forest text-gold ring-2 ring-gold/60 hover:bg-gold hover:text-forest cursor-pointer shadow-[0_10px_30px_-8px_rgba(44,78,60,0.6)] transition-all duration-300 p-0"
             >
               <motion.div
                 animate={{ y: [0, -2, 0] }}
@@ -60,12 +60,12 @@ export default function ScrollToTop() {
 
           {/* Tooltip */}
           <motion.div
-            className="absolute bottom-full right-0 mb-2 px-3 py-1 bg-navy text-white text-sm rounded-lg opacity-0 pointer-events-none"
+            className="absolute bottom-full right-0 mb-2 px-3 py-1 bg-forest text-white text-sm rounded-lg opacity-0 pointer-events-none"
             whileHover={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
           >
             Back to top
-            <div className="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-navy"></div>
+            <div className="absolute top-full right-4 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-forest"></div>
           </motion.div>
         </motion.div>
       )}
