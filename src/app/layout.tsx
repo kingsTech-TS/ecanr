@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: `Explore ${site.name} digital resources — books, journals, research tools, and academic databases.`,
-  // Favicon + apple touch icon come from src/app/icon.png and src/app/apple-icon.png (copies of public/icon/fav.png).
+  // Favicon + apple touch icon come from src/app/icon.png and src/app/apple-icon.png (generated from public/logo/logo.png).
 }
 
 export const viewport: Viewport = {
