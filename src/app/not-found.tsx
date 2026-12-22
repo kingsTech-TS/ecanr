@@ -25,9 +25,9 @@ const digit = {
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-white text-forest">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-paper text-forest">
       {/* backdrop */}
-      <div className="bg-grid-forest absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
+      
       <motion.div
         className="pointer-events-none absolute left-1/2 top-1/2 h-[36rem] w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/20 blur-3xl"
         animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
@@ -37,7 +37,7 @@ export default function NotFound() {
       {floating.map(({ Icon, x, y, d, r }, i) => (
         <motion.div
           key={i}
-          className="pointer-events-none absolute hidden h-14 w-14 place-items-center rounded-2xl border border-forest-100 bg-white text-gold-500 shadow-[0_12px_30px_-15px_rgba(44,78,60,0.4)] sm:grid"
+          className="pointer-events-none absolute hidden h-14 w-14 place-items-center rounded-2xl border border-forest/15 bg-paper-50 text-gold-500 shadow-[0_12px_30px_-15px_rgba(44,78,60,0.4)] sm:grid"
           style={{ left: x, top: y }}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1, y: [0, -22, 0], rotate: [0, r, 0] }}
@@ -57,7 +57,7 @@ export default function NotFound() {
         <Link href="/" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={site.logo} alt={`${site.name} logo`} className="h-12 w-auto object-contain" />
-          <span className="text-sm font-semibold sm:text-base">{site.name}</span>
+          <span className="font-display text-base sm:text-xl">{site.name}</span>
         </Link>
       </header>
 
@@ -68,7 +68,7 @@ export default function NotFound() {
           initial="hidden"
           animate="show"
         >
-          <motion.span custom={0} variants={digit} className="text-[7rem] font-black leading-none text-forest sm:text-[12rem]">
+          <motion.span custom={0} variants={digit} className="font-display text-[7rem] font-light leading-none text-forest sm:text-[12rem]">
             4
           </motion.span>
 
@@ -92,13 +92,13 @@ export default function NotFound() {
             </motion.span>
           </motion.span>
 
-          <motion.span custom={2} variants={digit} className="text-[7rem] font-black leading-none text-forest sm:text-[12rem]">
+          <motion.span custom={2} variants={digit} className="font-display text-[7rem] font-light leading-none text-forest sm:text-[12rem]">
             4
           </motion.span>
         </motion.div>
 
         <motion.h1
-          className="mt-6 text-2xl font-bold sm:text-4xl"
+          className="mt-6 font-display text-3xl italic sm:text-5xl"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}
@@ -124,7 +124,7 @@ export default function NotFound() {
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(44,78,60,0.8)] transition-colors hover:bg-gold hover:text-forest"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(44,78,60,0.8)] transition-colors hover:bg-gold hover:text-forest"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to E-Resources
@@ -136,7 +136,7 @@ export default function NotFound() {
             href={site.universityUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-forest-200 bg-white px-6 py-3 text-sm font-semibold text-forest transition-colors hover:border-gold hover:text-gold-600"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-forest px-6 py-3 text-sm font-semibold text-forest transition-colors hover:border-gold hover:text-gold-600"
           >
             University Website
             <ArrowUpRight className="h-4 w-4" />

@@ -2,13 +2,16 @@
 
 /* ------------------------------------------------------------------
    Brand palette — Edo State College of Agriculture and Natural Resources
-   60%  Forest Green  #2C4E3C  (main colour)
-   30%  White         #FFFFFF  (background and content areas)
-   10%  Golden Yellow #FCC437  (accents, highlights and buttons)
+   Forest Green  #2C4E3C  (main colour)
+   Paper         #F6F1E4  (warm "field journal" surfaces)
+   Golden Yellow #FCC437  (accents, highlights and buttons)
+   Design direction: a botanical field almanac — serif display type,
+   specimen-tag cards, ruled ledgers and a subtle paper grain.
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --color-forest: #2c4e3c;
   --color-forest-50: #f2f6f4;
@@ -35,9 +38,14 @@
   --color-gold-800: #5c4111;
   --color-gold-900: #3f2c0b;
 
+  --color-paper: #f6f1e4;
+  --color-paper-50: #fdfbf5;
+  --color-paper-100: #f9f5ea;
+  --color-paper-200: #ece4cf;
+  --color-paper-300: #e0d5b9;
+
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-gradient: gradient-shift 6s ease infinite;
+  --animate-marquee: marquee 45s linear infinite;
 
   @keyframes shimmer {
     0% {
@@ -47,22 +55,12 @@
       transform: translateX(100%);
     }
   }
-  @keyframes float {
-    0%,
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
     100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-  @keyframes gradient-shift {
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
+      transform: translateX(-50%);
     }
   }
 }
@@ -74,8 +72,8 @@
     --primary-foreground: #ffffff;
     --ring: #fcc437;
     --input: #c3d5cb;
-    --background: #ffffff;
-    --accent: #f2f6f4;
+    --background: #f6f1e4;
+    --accent: #ece4cf;
     --accent-foreground: #2c4e3c;
     color-scheme: light;
   }
@@ -85,7 +83,7 @@
   }
 
   body {
-    @apply bg-white text-forest-900 antialiased;
+    @apply bg-paper text-forest-900 antialiased;
   }
 
   ::selection {
@@ -108,33 +106,43 @@
     --tw-ring-color: var(--ring);
   }
 
-  /* Gold gradient text */
-  .text-gold-gradient {
-    background-image: linear-gradient(110deg, #d9a21c 0%, #fdd361 35%, #fcc437 55%, #fef1c8 75%, #d9a21c 100%);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
+  /* Fine paper grain, layered over whatever background colour is set */
+  .bg-grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.3 0 0 0 0 0.23 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Ploughed-field furrows used under the almanac "sunrise" */
+  .bg-furrows {
+    background-image: repeating-linear-gradient(
+      180deg,
+      rgba(252, 196, 55, 0.35) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  /* Crop marks in each corner, like a mounted herbarium plate */
+  .corner-marks {
+    --mark: rgba(44, 78, 60, 0.45);
+    background-image: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark)),
+      linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--mark), var(--mark));
+    background-size: 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px;
+    background-position: 6px 6px, 6px 6px, calc(100% - 6px) 6px, calc(100% - 6px) 6px, 6px calc(100% - 6px),
+      6px calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px);
+    background-repeat: no-repeat;
+  }
+
+  /* Double rule, newspaper masthead style */
+  .rule-double {
+    border-top: 1px solid rgba(44, 78, 60, 0.85);
+    border-bottom: 1px solid rgba(44, 78, 60, 0.85);
+    height: 5px;
+  }
+
+  .text-outline-paper {
     color: transparent;
-    animation: var(--animate-gradient);
-  }
-
-  /* Subtle grid backdrop for forest sections */
-  .bg-grid {
-    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .bg-grid-forest {
-    background-image: linear-gradient(rgba(44, 78, 60, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(44, 78, 60, 0.06) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  /* Outlined numerals for catalogue entries */
-  .text-outline-gold {
-    color: transparent;
-    -webkit-text-stroke: 1.5px #fcc437;
+    -webkit-text-stroke: 1px rgba(246, 241, 228, 0.35);
   }
 
   .no-scrollbar {
@@ -148,14 +156,14 @@
   .skeleton {
     position: relative;
     overflow: hidden;
-    background-color: #e2ebe6;
-    border-radius: 0.5rem;
+    background-color: #ece4cf;
+    border-radius: 0.25rem;
   }
   .skeleton::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), rgba(252, 196, 55, 0.15), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), rgba(252, 196, 55, 0.15), transparent);
     animation: var(--animate-shimmer);
   }
   .skeleton-dark {
@@ -171,12 +179,15 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f6f4;
+  background: #f6f1e4;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #fcc437, #2c4e3c);
+  background: #2c4e3c;
   border-radius: 999px;
-  border: 2px solid #f2f6f4;
+  border: 3px solid #f6f1e4;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9a21c;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,7 +195,7 @@
     scroll-behavior: auto;
   }
   .skeleton::after,
-  .text-gold-gradient {
+  .animate-marquee {
     animation: none;
   }
 }
