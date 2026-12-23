@@ -91,7 +91,7 @@ export default function Sidebar({ categories, counts, selected, onSelect }: Prop
           className="group relative flex items-center justify-between overflow-hidden rounded-2xl bg-forest px-5 py-3.5 text-sm font-semibold text-ivory"
         >
           <span className="absolute inset-0 origin-bottom scale-y-0 bg-gold transition-transform duration-500 ease-out group-hover:scale-y-100" />
-          <span className="relative transition-colors group-hover:text-forest">University Website</span>
+          <span className="relative transition-colors group-hover:text-forest">College website</span>
           <ArrowUpRight className="relative h-4 w-4 text-gold transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest" />
         </motion.a>
       </div>

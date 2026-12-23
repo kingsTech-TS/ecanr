@@ -5,6 +5,8 @@ export type Database = {
   description: string
   features: string[]
   subjects: string[]
+  /** College departments this resource is listed under in the discipline filter. */
+  disciplines: string[]
   logo: string
   url: string
   stats: Record<string, string | number>
@@ -19,6 +21,7 @@ export const databases: Database[] = [
       "Digital library with thousands of academic journals, books, and primary sources across multiple disciplines including arts, sciences, and humanities.",
     features: ["Full-text articles", "Historical archives", "Primary sources", "Citation tools"],
     subjects: ["Arts & Humanities", "Social Sciences", "Science & Mathematics", "Business & Economics"],
+    disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/JSTOR.png",
     url: "https://www.jstor.org/",
     stats: { articles: "12M+", journals: "3,000+", books: "75,000+" },
@@ -26,7 +29,7 @@ export const databases: Database[] = [
   {
     id: 21,
     name: "Research4Life",
-    category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    category: "Research Access Programs",
     description:
       "Provides access to five research programs (HINARI, AGORA, OARE, ARDI, and GOALI) supporting research in health, agriculture, environmental science, development, innovation, and law in developing countries.",
     features: [
@@ -36,15 +39,42 @@ export const databases: Database[] = [
       "Free/low-cost access for eligible institutions",
     ],
     subjects: ["Health", "Agriculture", "Environment", "Innovation", "Law"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/research.png",
     url: "https://login.research4life.org/tacgw/login.cshtml",
     stats: { programs: 5, institutions: "10,000+", countries: "120+" },
+  },
+  {
+      id: 22,
+      name: "Ajol",
+      category: "African Journals",
+      description:
+          "African Journals Online (AJOL) hosts peer-reviewed academic journals from Africa, focused on African research across a wide range of disciplines.",
+      features: ["Open access journals", "African-focused content", "Health and social sciences", "Search and browse tools"],
+      subjects: ["Health", "Agriculture", "Social Sciences", "African Studies"],
+      disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
+      logo: "/AJOL.png",
+      url: "https://www.ajol.info/index.php/ajol",
+      stats: { journals: "500+", countries: "30+", disciplines: "10+" }
+  },
+  {
+    id: 25,
+    name: "DOAJ",
+    category: "Open Access Journals",
+    description:
+      "The Directory of Open Access Journals (DOAJ) is an online index that provides access to high-quality, peer-reviewed open access journals from around the world.",
+    features: ["Free access", "Peer-reviewed journals", "Multidisciplinary", "Advanced search tools"],
+    subjects: ["Science", "Technology", "Medicine", "Social Sciences", "Humanities"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
+    logo: "/DOAJ.png",
+    url: "http://www.doaj.org",
+    stats: { journals: "20,000+", countries: "130+", disciplines: "15+" },
   },
 
   {
     id: 2,
     name: "Science.gov",
-    category: "Multidisciplinary, Mechanical Engineering",
+    category: "Multidisciplinary",
     description:
       "A US government gateway offering one-stop access to 60+ scientific databases and over 2,200 portals across 13 federal science agencies, covering 200 million+ pages of research and technical information.",
     features: [
@@ -64,6 +94,7 @@ export const databases: Database[] = [
       "Energy",
       "Mathematics",
     ],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Technology", "Crop Production Technology", "Environmental Technology", "Forest Management and Wood Technology", "Marine Technology", "Agricultural Biotechnology"],
     logo: "/sci_gov.png",
     url: "https://www.science.gov",
     stats: {
@@ -87,6 +118,7 @@ export const databases: Database[] = [
       "Special Education",
       "Educational Policy",
     ],
+    disciplines: ["Agricultural Extension and Management"],
     logo: "/ERIC.png",
     url: "https://eric.ed.gov/",
     stats: { articles: "1.6M+", journals: "500+", reports: "300k+" },
@@ -100,6 +132,7 @@ export const databases: Database[] = [
       "A partnership of academic and research institutions, HathiTrust offers a collection of millions of titles digitized from libraries around the world, covering disciplines like history, literature, law, education, and more.",
     features: ["Full-text search", "Digitized books and journals", "Public domain access", "Scholarly content"],
     subjects: ["History", "Literature", "Law", "Arts", "Education", "Religion", "Social Sciences"],
+    disciplines: ["Agricultural Extension and Management", "Wildlife Management and Eco-Tourism"],
     logo: "/hatii.png",
     url: "https://www.hathitrust.org/",
     stats: { books: "18M+", publicDomain: "7.5M+", partners: "80+" },
@@ -108,7 +141,7 @@ export const databases: Database[] = [
   {
     id: 5,
     name: "arXiv",
-    category: "Mechanical Engineering, Software Engineering, Cybersecurity",
+    category: "Science & Engineering Preprints",
     description:
       "An open-access archive for scholarly articles in physics, mathematics, computer science, quantitative biology, finance, and related fields, providing preprints freely available to the public before formal peer review.",
     features: ["Preprints", "Full-text access", "Daily updates", "Advanced search", "Open-access"],
@@ -121,6 +154,7 @@ export const databases: Database[] = [
       "Statistics",
       "Electrical Engineering",
     ],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Marine Technology", "Agricultural Biotechnology"],
     logo: "/arX.png",
     url: "https://arxiv.org",
     stats: { articles: "2.3M+", categories: "8+", subPerMonth: "15,000+" },
@@ -129,11 +163,12 @@ export const databases: Database[] = [
   {
     id: 6,
     name: "UNdata",
-    category: "Global Statistics, Demography",
+    category: "Global Statistics",
     description:
       "A centralized gateway to statistical databases compiled by the United Nations and its agencies, covering demographics, economics, health, education, environment, and sustainable development worldwide.",
     features: ["International datasets", "Country profiles", "Time series data", "Visualizations", "Free access"],
     subjects: ["Demographics", "Economics", "Health", "Education", "Environment", "Development"],
+    disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies", "Environmental Technology", "Fisheries Technology"],
     logo: "/UNdata.png",
     url: "https://data.un.org",
     stats: { datasets: "60+", countries: "200+", indicators: "1,000+" },
@@ -154,11 +189,12 @@ export const databases: Database[] = [
   {
     id: 8,
     name: "SSRN",
-    category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    category: "Working Papers & Preprints",
     description:
       "Repository of working papers and forthcoming articles in a wide range of disciplines including economics, law, and health sciences.",
     features: ["Preprints", "Early research", "Downloadable papers", "Author profiles"],
     subjects: ["Social Sciences", "Economics", "Law", "Business", "Political Science", "Humanities", "Health Sciences"],
+    disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies"],
     logo: "/SSR.png",
     url: "https://www.ssrn.com/index.cfm/en/",
     stats: { papers: "1M+", authors: "600K+", downloads: "150M+" },
@@ -166,11 +202,12 @@ export const databases: Database[] = [
   {
     id: 9,
     name: "OAIster",
-    category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    category: "Open Access Catalog",
     description:
       "Union catalog of millions of records representing open access resources worldwide, maintained by OCLC.",
     features: ["Open access", "Theses & dissertations", "Archival documents", "Multilingual records"],
     subjects: ["Arts", "Humanities", "Sciences", "Engineering", "Social Sciences"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/OCLC.png",
     url: "https://www.oclc.org/en/oaister.html",
     stats: { records: "50M+", institutions: "1,500+", countries: "100+" },
@@ -178,10 +215,11 @@ export const databases: Database[] = [
   {
     id: 10,
     name: "Europe PMC",
-    category: "Life Sciences, Physiotherapy, Nutrition, Optometry",
+    category: "Life Sciences",
     description: "European-based repository for life sciences articles, books, patents, and clinical guidelines.",
     features: ["Full-text access", "PubMed linkage", "Grant info", "Preprints"],
     subjects: ["Life Sciences", "Biomedical Sciences", "Medicine"],
+    disciplines: ["Animal Health and Production Technology", "Agricultural Biotechnology"],
     logo: "/PMC.png",
     url: "https://europepmc.org",
     stats: { articles: "42M+", grants: "800k+", preprints: "500k+" },
@@ -189,11 +227,12 @@ export const databases: Database[] = [
   {
     id: 11,
     name: "EconBiz",
-    category: "Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation,",
+    category: "Economics & Business",
     description:
       "Academic search portal for economics and business studies, offering access to articles, working papers, and journals.",
     features: ["Research articles", "Open access", "Working papers", "Conference papers"],
     subjects: ["Economics", "Business Studies", "Management", "Marketing", "Finance"],
+    disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies"],
     logo: "/Econ.png",
     url: "https://www.econbiz.de",
     stats: { records: "1.1M+", institutions: "200+", countries: "50+" },
@@ -201,11 +240,12 @@ export const databases: Database[] = [
   {
     id: 12,
     name: "CIA World Factbook",
-    category: "Geopolitics & Statistics, Demography",
+    category: "Geopolitics & Statistics",
     description:
       "Comprehensive source of country data including geography, demographics, government, economy, and military.",
     features: ["Country profiles", "Statistical data", "Comparative rankings", "Interactive maps"],
     subjects: ["Geography", "Demographics", "Economy", "Military", "Government", "Infrastructure"],
+    disciplines: ["Agricultural Extension and Management", "Environmental Technology"],
     logo: "/fact.png",
     url: "https://www.cia.gov/the-world-factbook",
     stats: { countries: "260+", variables: "100+", updates: "Weekly" },
@@ -213,11 +253,12 @@ export const databases: Database[] = [
   {
     id: 13,
     name: "OATD",
-    category: "Sharia Law, Accounting, Taxation, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    category: "Theses & Dissertations",
     description:
       "Index of graduate-level theses and dissertations freely available in full-text online from around the world.",
     features: ["Open access", "Graduate research", "Multilingual", "Global institutions"],
     subjects: ["Humanities", "Sciences", "Engineering", "Education", "Social Sciences"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/Theses.png",
     url: "https://oatd.org",
     stats: { records: "4.5M+", institutions: "1,100+", countries: "100+" },
@@ -229,6 +270,7 @@ export const databases: Database[] = [
     description: "Digital library for research in astronomy, astrophysics, and related fields, maintained by NASA.",
     features: ["Full-text PDFs", "Citation indexing", "Bibliographic tools", "Preprints"],
     subjects: ["Astronomy", "Astrophysics", "Space Science"],
+    disciplines: ["Environmental Technology"],
     logo: "/astro.png",
     url: "https://ui.adsabs.harvard.edu",
     stats: { articles: "15M+", citations: "200M+", journals: "1,000+" },
@@ -236,11 +278,12 @@ export const databases: Database[] = [
   {
     id: 15,
     name: "ScienceOpen",
-    category: "Sharia Law, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering",
+    category: "Open Access Science",
     description:
       "Research and publishing platform providing open access content and peer review across all areas of science.",
     features: ["Open access", "Peer review", "Research metrics", "Networking"],
     subjects: ["Astronomy", "Astrophysics", "Space Science", "Physics", "Geophysics"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/sci_Open.png",
     url: "https://www.scienceopen.com",
     stats: { articles: "90M+", authors: "25M+", journals: "30,000+" },
@@ -253,6 +296,7 @@ export const databases: Database[] = [
       "Digital library of over 60,000 free eBooks, primarily consisting of classic literature, historical texts, and philosophy.",
     features: ["Free eBooks", "Classic literature", "Downloadable formats", "Public domain works"],
     subjects: ["Literature", "History", "Philosophy", "Religion", "Classic Texts"],
+    disciplines: [],
     logo: "/Project.png",
     url: "https://www.gutenberg.org",
     stats: { books: "60,000+", languages: "60+", formats: "Kindle, Plain Text" },
@@ -265,6 +309,7 @@ export const databases: Database[] = [
       "Historic American newspapers archive from the Library of Congress, offering access to digitized newspapers from 1789–1963.",
     features: ["Historic newspapers", "Searchable pages", "Archival materials", "Free access"],
     subjects: ["History", "Journalism", "American Studies", "Social Issues"],
+    disciplines: [],
     logo: "/Chronic.png",
     url: "https://chroniclingamerica.loc.gov",
     stats: { newspapers: "20M+ pages", years: "1789–1963", states: "40+" },
@@ -276,6 +321,7 @@ export const databases: Database[] = [
     description: "Preprint server for biology, offering early access to research papers before peer review.",
     features: ["Preprints", "Early access", "Downloadable PDFs", "DOIs"],
     subjects: ["Biology", "Genetics", "Neuroscience", "Ecology", "Bioinformatics"],
+    disciplines: ["Agricultural Biotechnology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Fisheries Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/Bio.png",
     url: "https://www.biorxiv.org",
     stats: { preprints: "100,000+", subjects: "30+", downloads: "10M+" },
@@ -287,6 +333,7 @@ export const databases: Database[] = [
     description: "Preprint server for health sciences, providing early access to clinical and medical research papers.",
     features: ["Medical preprints", "Open access", "DOIs", "Updated versions"],
     subjects: ["Medicine", "Genetics", "Neuroscience", "Ecology", "Bioinformatics"],
+    disciplines: ["Animal Health and Production Technology"],
     logo: "/medR.png",
     url: "https://www.medrxiv.org",
     stats: { preprints: "40,000+", categories: "20+", updates: "Daily" },
@@ -299,21 +346,10 @@ export const databases: Database[] = [
       "Online library and publication platform for open access books, mainly in the fields of humanities and social sciences.",
     features: ["Open access books", "Peer-reviewed", "Searchable catalog", "Multilingual content"],
     subjects: ["Humanities", "Social Sciences", "Arts", "Cultural Studies", "History"],
+    disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies", "Wildlife Management and Eco-Tourism"],
     logo: "/open_Acc.png",
     url: "https://oapen.org/",
     stats: { books: "25,000+", publishers: "300+", languages: "15+" },
-  },
-  {
-      id: 22,
-      name: "Ajol",
-      category: "African Journals",
-      description:
-          "African Journals Online (AJOL) hosts peer-reviewed academic journals from Africa, focused on African research across a wide range of disciplines.",
-      features: ["Open access journals", "African-focused content", "Health and social sciences", "Search and browse tools"],
-      subjects: ["Health", "Agriculture", "Social Sciences", "African Studies"],
-      logo: "/AJOL.png",
-      url: "https://www.ajol.info/index.php/ajol",
-      stats: { journals: "500+", countries: "30+", disciplines: "10+" }
   },
   {
       id: 23,
@@ -323,6 +359,7 @@ export const databases: Database[] = [
           "A comprehensive research platform offering access to academic journals, magazines, books, and other resources across disciplines like biology, chemistry, engineering, physics, psychology, and religion.",
       features: ["Full-text journals", "Searchable databases", "Academic ebooks", "Research alerts"],
       subjects: ["Biology", "Chemistry", "Engineering", "Physics", "Psychology", "Religion"],
+      disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
       logo: "/EBSCO.png",
       url: "https://www.ebsco.com/",
       stats: { articles: "15M+", journals: "2,000+", ebooks: "300k+" }
@@ -335,21 +372,10 @@ export const databases: Database[] = [
       "The Directory of Open Access Books (DOAB) is a discovery service for open access, peer-reviewed books across a wide range of academic subjects.",
     features: ["Free access", "Peer-reviewed books", "Multidisciplinary", "Search and browse tools"],
     subjects: ["Humanities", "Social Sciences", "Science", "Technology", "Medicine"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/doab.png",
     url: "http://www.doabooks.org",
     stats: { books: "60,000+", publishers: "600+", subjects: "30+" },
-  },
-  {
-    id: 25,
-    name: "DOAJ",
-    category: "Accounting, Marketing, Entrepreneurship and Innovation",
-    description:
-      "The Directory of Open Access Journals (DOAJ) is an online index that provides access to high-quality, peer-reviewed open access journals from around the world.",
-    features: ["Free access", "Peer-reviewed journals", "Multidisciplinary", "Advanced search tools"],
-    subjects: ["Science", "Technology", "Medicine", "Social Sciences", "Humanities"],
-    logo: "/DOAJ.png",
-    url: "http://www.doaj.org",
-    stats: { journals: "20,000+", countries: "130+", disciplines: "15+" },
   },
   {
   id: 26,
@@ -369,6 +395,7 @@ export const databases: Database[] = [
     "Public & Clinical Nutrition",
     "Research in Dietetics"
   ],
+  disciplines: ["Agricultural Technology", "Animal Health and Production Technology"],
   logo: "/Diet.PNG",
   url: "https://dietetics.academy/",
   stats: {
@@ -395,6 +422,7 @@ export const databases: Database[] = [
     "Public Health",
     "Social Policy"
   ],
+  disciplines: ["Agricultural Extension and Management"],
   logo: "/Soc.PNG",
   url: "https://socio.health/",
   stats: {
@@ -421,6 +449,7 @@ export const databases: Database[] = [
     "Medical Research",
     "Biomedical Sciences"
   ],
+  disciplines: ["Animal Health and Production Technology"],
   logo: "/free+.png",
   url: "http://www.freemedicaljournals.com/",
   stats: {
@@ -432,7 +461,7 @@ export const databases: Database[] = [
 {
   id: 29,
   name: "HINARI",
-  category: "Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering, Physiotherapy",
+  category: "Health Research Access Program",
   description:
     "HINARI (Health InterNetwork Access to Research Initiative) provides access to thousands of journals, books, and databases in biomedical and health sciences for institutions in low- and middle-income countries.",
   features: [
@@ -447,6 +476,7 @@ export const databases: Database[] = [
     "Biomedical Sciences",
     "Clinical Research"
   ],
+  disciplines: ["Animal Health and Production Technology", "Agricultural Biotechnology"],
   logo: "/Hin.PNG",
   url: "https://www.research4life.org/about/programs/hinari/",
   stats: {
@@ -458,7 +488,7 @@ export const databases: Database[] = [
 {
   id: 30,
   name: "AGORA",
-  category: "Sharia Law, Accounting, Treasury Management, Marketing, Taxation, Demography, Entrepreneurship and Innovation, Cybersecurity, Software Engineering, Nutrition, Optometry, Mechanical Engineering, Physiotherapy",
+  category: "Agricultural Research Access Program",
   description:
     "AGORA (Access to Global Online Research in Agriculture) provides access to scientific research in agriculture, food, nutrition, environment, and related biological and social sciences for developing countries.",
   features: [
@@ -473,6 +503,7 @@ export const databases: Database[] = [
     "Environmental Science",
     "Nutrition"
   ],
+  disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Fisheries Technology", "Agricultural Biotechnology", "Forest Management and Wood Technology"],
   logo: "/Goa.PNG",
   url: "https://www.fao.org/agora/",
   stats: {
@@ -499,6 +530,7 @@ export const databases: Database[] = [
     "Sustainability",
     "Earth Science",
   ],
+  disciplines: ["Aquaculture Technology", "Fisheries Technology", "Marine Technology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
   logo: "/Oar.PNG",
   url: "https://www.unep.org/topics/environment-under-review/digital-library/online-access-research-environment-oare",
   stats: {
@@ -525,6 +557,7 @@ export const databases: Database[] = [
     "Applied Sciences",
     "Innovation"
   ],
+  disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Technology", "Marine Technology", "Agricultural Biotechnology"],
   logo: "/Ard.PNG",
   url: "https://www.wipo.int/en/web/ardi",
   stats: {
@@ -552,6 +585,7 @@ export const databases: Database[] = [
     "Political Science",
     "Accounting"
   ],
+  disciplines: ["Agricultural Extension and Management", "Aquapreneurial Studies", "Wildlife Management and Eco-Tourism"],
   logo: "/Goali.PNG",
   url: "https://www.research4life.org/goali/",
   stats: {
@@ -564,11 +598,12 @@ export const databases: Database[] = [
 {
     id: 34,
     name: "ScienceDirect",
-    category: "Accounting, Treasury Management, Marketing, Taxation, Demography, Cybersecurity, Software Engineering, Nutrition, Optometry, Physiotherapy",
+    category: "Multidisciplinary",
     description:
         "Elsevier’s flagship platform for scientific, technical, and medical research — offering access to peer-reviewed journals, book chapters, and more across many disciplines.",
     features: ["Full-text journals & articles", "Book chapters & reference works", "Advanced search & filtering", "Research topic pages / insights"],
     subjects: ["Physical Sciences", "Engineering", "Life Sciences", "Health Sciences", "Social Sciences & Humanities"],
+    disciplines: ["Agricultural and Bio-resources Engineering", "Agricultural Extension and Management", "Agricultural Technology", "Animal Health and Production Technology", "Crop Production Technology", "Aquaculture Technology", "Aquapreneurial Studies", "Fisheries Technology", "Marine Technology", "Agricultural Biotechnology", "Environmental Technology", "Forest Management and Wood Technology", "Wildlife Management and Eco-Tourism"],
     logo: "/sciD.PNG",
     url: "https://www.sciencedirect.com/",
     stats: { articles: "18M+", journals: "4,000+", ebooks: "30,000+" }
@@ -581,25 +616,26 @@ export const databases: Database[] = [
 
 export const categories = [
   "All",
-  "Accounting",
-  "Treasury Management",
-  "Criminology",
-  "Marketing",
-  "Taxation",
-  "Sharia Law",
-  "Demography",
-  "Entrepreneurship and Innovation",
-  "Physiotherapy",
-  "Cybersecurity",
-  "Software Engineering",
-  "Nutrition",
-  "Optometry",
-  "Mechanical",
+  // School of Agricultural Technology and Engineering (Iguoriakhi)
+  "Agricultural and Bio-resources Engineering",
+  "Agricultural Extension and Management",
+  "Agricultural Technology",
+  "Animal Health and Production Technology",
+  "Crop Production Technology",
+  // School of Aquaculture and Marine Technology (Agenebode)
+  "Aquaculture Technology",
+  "Aquapreneurial Studies",
+  "Fisheries Technology",
+  "Marine Technology",
+  // School of Forestry and Environmental Technology (Uromi)
+  "Agricultural Biotechnology",
+  "Environmental Technology",
+  "Forest Management and Wood Technology",
+  "Wildlife Management and Eco-Tourism",
 ]
 
 /** True when a database belongs to the given discipline ("All" matches everything). */
 export function inCategory(db: Database, category: string) {
   if (category === "All") return true
-  const c = category.toLowerCase()
-  return db.category.toLowerCase().includes(c) || db.subjects.some((s) => s.toLowerCase().includes(c))
+  return db.disciplines.includes(category)
 }

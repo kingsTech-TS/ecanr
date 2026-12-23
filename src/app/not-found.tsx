@@ -138,7 +138,7 @@ export default function NotFound() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal/15 bg-ivory-50 px-6 py-3 text-sm font-semibold text-forest transition-colors hover:border-gold hover:text-gold-600"
           >
-            University Website
+            College website
             <ArrowUpRight className="h-4 w-4" />
           </motion.a>
         </motion.div>
