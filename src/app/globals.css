@@ -2,9 +2,10 @@
 
 /* ------------------------------------------------------------------
    Brand palette — Edo State College of Agriculture and Natural Resources
-   60%  Forest Green  #2C4E3C  (main colour)
-   30%  White         #FFFFFF  (background and content areas)
-   10%  Golden Yellow #FCC437  (accents, highlights and buttons)
+   50%  Forest Green  #2C4E3C  (branding, navbar, hero, footer, primary buttons)
+   30%  Warm Ivory    #F5F1E8  (page backgrounds, content sections, cards)
+   10%  Golden Yellow #FCC437  (CTAs, highlights, icons, active states)
+   10%  Deep Charcoal #252B27  (headings, body text, borders, secondary text)
    ------------------------------------------------------------------ */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -34,6 +35,14 @@
   --color-gold-700: #7a5610;
   --color-gold-800: #5c4111;
   --color-gold-900: #3f2c0b;
+
+  --color-ivory: #f5f1e8;
+  --color-ivory-50: #faf8f3;
+  --color-ivory-100: #f5f1e8;
+  --color-ivory-200: #ebe4d3;
+  --color-ivory-300: #ddd3bc;
+
+  --color-charcoal: #252b27;
 
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -71,11 +80,11 @@
   :root {
     /* shadcn-style tokens used by the ui/ primitives, mapped to the brand */
     --primary: #2c4e3c;
-    --primary-foreground: #ffffff;
+    --primary-foreground: #f5f1e8;
     --ring: #fcc437;
-    --input: #c3d5cb;
-    --background: #ffffff;
-    --accent: #f2f6f4;
+    --input: rgba(37, 43, 39, 0.15);
+    --background: #f5f1e8;
+    --accent: #ebe4d3;
     --accent-foreground: #2c4e3c;
     color-scheme: light;
   }
@@ -85,7 +94,7 @@
   }
 
   body {
-    @apply bg-white text-forest-900 antialiased;
+    @apply bg-ivory text-charcoal antialiased;
   }
 
   ::selection {
@@ -148,7 +157,7 @@
   .skeleton {
     position: relative;
     overflow: hidden;
-    background-color: #e2ebe6;
+    background-color: #ebe4d3;
     border-radius: 0.5rem;
   }
   .skeleton::after {
@@ -171,12 +180,12 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f2f6f4;
+  background: #f5f1e8;
 }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(to bottom, #fcc437, #2c4e3c);
   border-radius: 999px;
-  border: 2px solid #f2f6f4;
+  border: 2px solid #f5f1e8;
 }
 
 @media (prefers-reduced-motion: reduce) {

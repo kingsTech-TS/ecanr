@@ -2,7 +2,7 @@
 
 export function DatabaseCardSkeleton() {
   return (
-    <div className="flex flex-col rounded-[1.75rem] border border-forest-100 bg-white p-6">
+    <div className="flex flex-col rounded-[1.75rem] border border-charcoal/10 bg-ivory-50 p-6">
       <div className="flex items-start justify-between">
         <div className="skeleton h-14 w-20 rounded-xl" />
         <div className="skeleton h-14 w-24 rounded-xl" />
@@ -14,7 +14,7 @@ export function DatabaseCardSkeleton() {
         <div className="skeleton h-3 w-11/12" />
         <div className="skeleton h-3 w-4/5" />
       </div>
-      <div className="mt-5 grid grid-cols-3 gap-3 border-y border-forest-100 py-3">
+      <div className="mt-5 grid grid-cols-3 gap-3 border-y border-charcoal/10 py-3">
         {[0, 1, 2].map((i) => (
           <div key={i} className="skeleton h-9" />
         ))}
@@ -45,9 +45,9 @@ export function DatabaseGridSkeleton({ count = 6 }: { count?: number }) {
 /** Full-page skeleton mirroring the sidebar + bento layout. */
 export function PageSkeleton() {
   return (
-    <div className="min-h-screen bg-white lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)]">
+    <div className="min-h-screen bg-ivory-50 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)]">
       {/* sidebar */}
-      <div className="hidden h-screen flex-col border-r border-forest-100 bg-white/70 px-7 py-8 lg:flex">
+      <div className="hidden h-screen flex-col border-r border-charcoal/10 bg-ivory/70 px-7 py-8 lg:flex">
         <div className="skeleton h-20 w-24 rounded-xl" />
         <div className="skeleton mt-5 h-5 w-4/5" />
         <div className="skeleton mt-2 h-3 w-1/2" />

@@ -31,7 +31,7 @@ export default function SiteHeader() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={`sticky top-0 z-50 transition-all duration-300 lg:hidden ${
-          scrolled ? "border-b border-forest-100 bg-white/80 backdrop-blur-xl" : "bg-transparent"
+          scrolled ? "border-b border-charcoal/10 bg-ivory/80 backdrop-blur-xl" : "bg-transparent"
         }`}
       >
         <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6">
@@ -47,7 +47,7 @@ export default function SiteHeader() {
             href={site.universityUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-forest"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-gold hover:text-forest"
           >
             University
             <ArrowUpRight className="h-4 w-4" />

@@ -37,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="font-sans antialiased bg-white text-forest-900">
+      <body className="font-sans antialiased bg-ivory text-charcoal">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

@@ -25,7 +25,7 @@ const digit = {
 
 export default function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-white text-forest">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-ivory-50 text-forest">
       {/* backdrop */}
       <div className="bg-grid-forest absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       <motion.div
@@ -37,7 +37,7 @@ export default function NotFound() {
       {floating.map(({ Icon, x, y, d, r }, i) => (
         <motion.div
           key={i}
-          className="pointer-events-none absolute hidden h-14 w-14 place-items-center rounded-2xl border border-forest-100 bg-white text-gold-500 shadow-[0_12px_30px_-15px_rgba(44,78,60,0.4)] sm:grid"
+          className="pointer-events-none absolute hidden h-14 w-14 place-items-center rounded-2xl border border-charcoal/10 bg-ivory-50 text-gold-500 shadow-[0_12px_30px_-15px_rgba(44,78,60,0.4)] sm:grid"
           style={{ left: x, top: y }}
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1, y: [0, -22, 0], rotate: [0, r, 0] }}
@@ -106,7 +106,7 @@ export default function NotFound() {
           This page is checked out
         </motion.h1>
         <motion.p
-          className="mx-auto mt-3 max-w-md text-forest-500"
+          className="mx-auto mt-3 max-w-md text-charcoal/70"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.75, duration: 0.6 }}
@@ -124,7 +124,7 @@ export default function NotFound() {
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-10px_rgba(44,78,60,0.8)] transition-colors hover:bg-gold hover:text-forest"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-ivory shadow-[0_10px_30px_-10px_rgba(44,78,60,0.8)] transition-colors hover:bg-gold hover:text-forest"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to E-Resources
@@ -136,7 +136,7 @@ export default function NotFound() {
             href={site.universityUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl border border-forest-200 bg-white px-6 py-3 text-sm font-semibold text-forest transition-colors hover:border-gold hover:text-gold-600"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-charcoal/15 bg-ivory-50 px-6 py-3 text-sm font-semibold text-forest transition-colors hover:border-gold hover:text-gold-600"
           >
             University Website
             <ArrowUpRight className="h-4 w-4" />

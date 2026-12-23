@@ -102,7 +102,7 @@ export default function ResourcesExplorer() {
             {/* Main tile */}
             <motion.div
               variants={tile}
-              className="relative overflow-hidden rounded-[1.75rem] bg-forest p-6 text-white sm:p-8 md:col-span-4 md:row-span-2"
+              className="relative overflow-hidden rounded-[1.75rem] bg-forest p-6 text-ivory sm:p-8 md:col-span-4 md:row-span-2"
             >
               <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_70%)]" />
               <motion.div
@@ -141,7 +141,7 @@ export default function ResourcesExplorer() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Search databases, subjects or keywords…"
-                    className="h-12 w-full bg-transparent px-4 text-sm sm:text-base text-white placeholder:text-forest-300 focus:outline-none"
+                    className="h-12 w-full bg-transparent px-4 text-sm sm:text-base text-ivory placeholder:text-forest-300 focus:outline-none"
                   />
                   <AnimatePresence>
                     {searchTerm && (
@@ -183,15 +183,15 @@ export default function ResourcesExplorer() {
             {/* Stats tile */}
             <motion.div
               variants={tile}
-              className="rounded-[1.75rem] border border-forest-100 bg-white p-5 shadow-[0_20px_40px_-30px_rgba(44,78,60,0.5)] md:col-span-2"
+              className="rounded-[1.75rem] border border-charcoal/10 bg-ivory-50 p-5 shadow-[0_20px_40px_-30px_rgba(44,78,60,0.5)] md:col-span-2"
             >
-              <ul className="divide-y divide-forest-100">
+              <ul className="divide-y divide-charcoal/10">
                 {miniStats.map(({ to, suffix, label, icon: Icon }) => (
                   <li key={label} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-forest-50 text-forest">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ivory-200 text-forest">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span className="flex-1 text-sm text-forest-500">{label}</span>
+                    <span className="flex-1 text-sm text-charcoal/70">{label}</span>
                     <span className="text-base font-bold text-forest">
                       <CountUp to={to} suffix={suffix} />
                     </span>
@@ -216,13 +216,13 @@ export default function ResourcesExplorer() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.3 }}
-                    className="mt-2 text-3xl font-bold tracking-tight text-forest sm:text-4xl"
+                    className="mt-2 text-3xl font-bold tracking-tight text-charcoal sm:text-4xl"
                   >
                     {selectedCategory === "All" ? "All databases" : selectedCategory}
                   </motion.h2>
                 </AnimatePresence>
               </div>
-              <div className="flex items-center gap-4 text-sm text-forest-500">
+              <div className="flex items-center gap-4 text-sm text-charcoal/70">
                 <p>
                   <span className="font-semibold text-forest">{filteredDatabases.length}</span>{" "}
                   {filteredDatabases.length === 1 ? "result" : "results"}
@@ -242,7 +242,7 @@ export default function ResourcesExplorer() {
             </div>
 
             {/* Mobile / tablet discipline chips (sidebar takes over on lg) */}
-            <div className="no-scrollbar sticky top-[88px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-white/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+            <div className="no-scrollbar sticky top-[88px] z-30 -mx-4 mt-5 flex gap-2 overflow-x-auto bg-ivory/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
               {categories.map((category) => {
                 const active = category === selectedCategory
                 return (
@@ -251,7 +251,7 @@ export default function ResourcesExplorer() {
                     type="button"
                     onClick={() => setSelectedCategory(category)}
                     className={`relative shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                      active ? "text-white" : "border border-forest-100 bg-white text-forest-500"
+                      active ? "text-ivory" : "border border-charcoal/10 bg-ivory-50 text-charcoal/70"
                     }`}
                   >
                     {active && (
@@ -295,11 +295,11 @@ export default function ResourcesExplorer() {
                     >
                       <DatabaseIcon className="h-9 w-9" />
                     </motion.div>
-                    <h3 className="text-2xl font-bold text-forest">No databases found</h3>
-                    <p className="mt-2 text-forest-400">Try adjusting your search terms or discipline.</p>
+                    <h3 className="text-2xl font-bold text-charcoal">No databases found</h3>
+                    <p className="mt-2 text-charcoal/60">Try adjusting your search terms or discipline.</p>
                     <button
                       onClick={clearFilters}
-                      className="mt-6 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gold hover:text-forest"
+                      className="mt-6 rounded-xl bg-forest px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-gold hover:text-forest"
                     >
                       Clear filters
                     </button>

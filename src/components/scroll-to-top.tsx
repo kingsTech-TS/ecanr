@@ -60,7 +60,7 @@ export default function ScrollToTop() {
 
           {/* Tooltip */}
           <motion.div
-            className="absolute bottom-full right-0 mb-2 px-3 py-1 bg-forest text-white text-sm rounded-lg opacity-0 pointer-events-none"
+            className="absolute bottom-full right-0 mb-2 px-3 py-1 bg-forest text-ivory text-sm rounded-lg opacity-0 pointer-events-none"
             whileHover={{ opacity: 1 }}
             transition={{ duration: 0.2 }}
           >

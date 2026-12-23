@@ -19,7 +19,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
       transition={{ duration: 0.55, delay: Math.min(index, 8) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-forest-100 bg-white transition-[border-color,box-shadow] duration-500 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(44,78,60,0.55)]"
+      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-charcoal/10 bg-ivory-50 transition-[border-color,box-shadow] duration-500 hover:border-gold/60 hover:shadow-[0_30px_60px_-30px_rgba(44,78,60,0.55)]"
     >
       {/* Top band: catalogue number + logo */}
       <div className="relative flex items-start justify-between px-6 pt-5">
@@ -42,7 +42,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
       </div>
 
       <div className="flex flex-1 flex-col px-6 pb-6 pt-4">
-        <h3 className="text-xl font-bold tracking-tight text-forest">{database.name}</h3>
+        <h3 className="text-xl font-bold tracking-tight text-charcoal">{database.name}</h3>
         <p
           className="mt-1 line-clamp-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-600"
           title={database.category}
@@ -50,16 +50,16 @@ export default function DatabaseCard({ database, index }: { database: Database; 
           {database.category.replace(/,\s*$/, "")}
         </p>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-forest-500">{database.description}</p>
+        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-charcoal/70">{database.description}</p>
 
         {/* Stats: inline, ruled */}
-        <dl className="mt-5 grid grid-cols-3 divide-x divide-forest-100 border-y border-forest-100 py-3">
+        <dl className="mt-5 grid grid-cols-3 divide-x divide-charcoal/10 border-y border-charcoal/10 py-3">
           {Object.entries(database.stats).map(([key, value]) => (
             <div key={key} className="min-w-0 px-2 text-center first:pl-0 last:pr-0">
               <dd className="truncate text-base font-bold text-forest" title={String(value)}>
                 {String(value)}
               </dd>
-              <dt className="truncate text-[10px] font-medium uppercase tracking-wider text-forest-400">{labelFor(key)}</dt>
+              <dt className="truncate text-[10px] font-medium uppercase tracking-wider text-charcoal/60">{labelFor(key)}</dt>
             </div>
           ))}
         </dl>
@@ -67,7 +67,7 @@ export default function DatabaseCard({ database, index }: { database: Database; 
         {/* Subjects */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {database.subjects.slice(0, 4).map((subject) => (
-            <span key={subject} className="rounded-md bg-forest-50 px-2 py-1 text-xs font-medium text-forest-600">
+            <span key={subject} className="rounded-md bg-ivory-200 px-2 py-1 text-xs font-medium text-charcoal/80">
               {subject}
             </span>
           ))}
