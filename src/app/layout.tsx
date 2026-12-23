@@ -1,26 +1,18 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next"
-import { Fraunces, Instrument_Sans, JetBrains_Mono } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import "./globals.css"
 import { site } from "@/lib/site"
 import MotionProvider from "@/components/motion-provider"
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
-  display: "swap",
-})
-
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
 })
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 })
@@ -44,8 +36,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrument.variable} ${jetbrains.variable}`}>
-      <body className="bg-grain bg-paper font-sans text-forest-900 antialiased">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className="font-sans antialiased bg-white text-forest-900">
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
